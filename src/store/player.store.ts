@@ -19,6 +19,7 @@ import { areSongListsEqual } from '@/utils/compareSongLists'
 import { isDesktop } from '@/utils/desktop'
 import { discordRpc } from '@/utils/discordRpc'
 import { addNextSongList, shuffleSongList } from '@/utils/songListFunctions'
+import { getSimilarSongs } from '@/service/songs'
 import { idbStorage } from './idb'
 
 const miniStores = {
@@ -881,22 +882,43 @@ export const usePlayerStore = createWithEqualityFn<IPlayerContext>()(
                 state.songlist.currentSongIndex = 0
               })
             },
-            handleSongEnded: () => {
+            handleSongEnded: async () => {
               const { loopState } = get().playerState
               const {
                 hasNextSong,
                 playNextSong,
                 setPlayingState,
                 clearPlayerState,
+                setNextOnQueue,
               } = get().actions
 
               if (hasNextSong() || loopState === LoopState.All) {
                 playNextSong()
                 setPlayingState(true)
-              } else {
-                clearPlayerState()
-                setPlayingState(false)
+                return
               }
+
+              // Autoplay: the queue ran out, continue with similar tracks from the server.
+              const { currentSong, currentList } = get().songlist
+              const known = new Set(currentList.map((song) => song.id))
+
+              try {
+                const similar = (await getSimilarSongs(currentSong.id, 20)).filter(
+                  (song) => !known.has(song.id),
+                )
+
+                if (similar.length > 0) {
+                  setNextOnQueue(similar)
+                  playNextSong()
+                  setPlayingState(true)
+                  return
+                }
+              } catch {
+                // fall through to stopping playback
+              }
+
+              clearPlayerState()
+              setPlayingState(false)
             },
             getCurrentProgress: () => {
               return get().playerProgress.progress

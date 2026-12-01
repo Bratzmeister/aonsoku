@@ -4,6 +4,20 @@ import { createAppMenu } from './core/menu'
 import { initAutoUpdater } from './core/updater'
 import { createWindow, mainWindow } from './window'
 
+function handleDeepLink(argv: string[]) {
+  const link = argv.find((arg) => arg.startsWith('aonsoku://'))
+  if (!link || !mainWindow || mainWindow.isDestroyed()) return
+
+  const contents = mainWindow.webContents
+  const send = () => contents.send('deep-link', link)
+
+  if (contents.isLoading()) {
+    contents.once('did-finish-load', send)
+  } else {
+    send()
+  }
+}
+
 export let isQuitting = false
 
 const currentDesktop = process.env.XDG_CURRENT_DESKTOP ?? ''
@@ -12,6 +26,8 @@ if (platform.isLinux && currentDesktop.toLowerCase().includes('gnome')) {
   process.env.XDG_CURRENT_DESKTOP = 'Unity'
 }
 
+app.setAsDefaultProtocolClient('aonsoku')
+
 const instanceLock = app.requestSingleInstanceLock()
 
 if (!instanceLock) {
@@ -19,7 +35,7 @@ if (!instanceLock) {
 } else {
   createAppMenu()
 
-  app.on('second-instance', () => {
+  app.on('second-instance', (_event, argv) => {
     if (!mainWindow || mainWindow.isDestroyed()) return
 
     if (mainWindow.isMinimized()) {
@@ -29,6 +45,12 @@ if (!instanceLock) {
     }
 
     mainWindow.focus()
+    handleDeepLink(argv)
+  })
+
+  app.on('open-url', (event, url) => {
+    event.preventDefault()
+    handleDeepLink([url])
   })
 
   app.whenReady().then(() => {
@@ -36,6 +58,7 @@ if (!instanceLock) {
 
     initAutoUpdater()
     createWindow()
+    handleDeepLink(process.argv)
   })
 
   app.on('activate', function () {

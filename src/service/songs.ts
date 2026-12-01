@@ -2,6 +2,7 @@ import { httpClient } from '@/api/httpClient'
 import {
   FavoritesResponse,
   GetSongResponse,
+  ISong,
   RandomSongsResponse,
   TopSongsResponse,
 } from '@/types/responses/song'
@@ -81,4 +82,18 @@ export const songs = {
   getRandomSongs,
   getTopSongs,
   getSong,
+}
+
+export async function getSimilarSongs(
+  songId: string,
+  count = 20,
+): Promise<ISong[]> {
+  const response = await httpClient<{
+    similarSongs2?: { song?: ISong[] }
+  }>('/getSimilarSongs2', {
+    method: 'GET',
+    query: { id: songId, count: count.toString() },
+  })
+
+  return response?.data?.similarSongs2?.song ?? []
 }

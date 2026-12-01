@@ -35,6 +35,7 @@ export enum IpcChannels {
   UpdateError = 'update-error',
   DownloadProgress = 'download-progress',
   UpdateDownloaded = 'update-downloaded',
+  DeepLink = 'deep-link',
 }
 
 export type OverlayColors = {
@@ -61,6 +62,7 @@ export interface IAonsokuAPI {
   enterFullScreen: () => void
   exitFullScreen: () => void
   isFullScreen: () => Promise<boolean>
+  onDeepLink: (func: (url: string) => void) => void
   fullscreenStatusListener: (func: (status: boolean) => void) => void
   removeFullscreenStatusListener: () => void
   isMaximized: () => Promise<boolean>

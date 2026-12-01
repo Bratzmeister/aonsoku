@@ -4,6 +4,9 @@ import { IAonsokuAPI, IpcChannels, PlayerStateListenerActions } from './types'
 
 // Custom APIs for renderer
 const api: IAonsokuAPI = {
+  onDeepLink: (func) => {
+    ipcRenderer.on(IpcChannels.DeepLink, (_, url: string) => func(url))
+  },
   enterFullScreen: () => ipcRenderer.send(IpcChannels.ToggleFullscreen, true),
   exitFullScreen: () => ipcRenderer.send(IpcChannels.ToggleFullscreen, false),
   isFullScreen: () => ipcRenderer.invoke(IpcChannels.IsFullScreen),

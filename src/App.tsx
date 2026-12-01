@@ -2,6 +2,7 @@ import { isDesktop } from 'react-device-detect'
 import { RouterProvider } from 'react-router-dom'
 import { Linux } from '@/app/components/controls/linux'
 import { SettingsDialog } from '@/app/components/settings/dialog'
+import { DeepLinkObserver } from '@/app/observers/deep-link-observer'
 import { LangObserver } from '@/app/observers/lang-observer'
 import { MediaSessionObserver } from '@/app/observers/media-session-observer'
 import { ThemeObserver } from '@/app/observers/theme-observer'
@@ -17,6 +18,7 @@ function App() {
   return (
     <>
       {isElectron() && <UpdateObserver />}
+      {isElectron() && <DeepLinkObserver />}
       <MediaSessionObserver />
       <LangObserver />
       <ThemeObserver />
