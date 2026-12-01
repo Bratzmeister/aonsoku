@@ -1,3 +1,13 @@
+import { ShareTarget } from '@/types/responses/share'
+
+interface IShareDialog {
+  target: ShareTarget | null
+  setTarget: (target: ShareTarget) => void
+  modalOpen: boolean
+  setModalOpen: (open: boolean) => void
+  reset: () => void
+}
+
 interface ISongInfo {
   songId: string
   setSongId: (id: string) => void
@@ -8,4 +18,5 @@ interface ISongInfo {
 
 export interface IUiContext {
   songInfo: ISongInfo
+  share: IShareDialog
 }

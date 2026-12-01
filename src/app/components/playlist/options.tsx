@@ -5,6 +5,7 @@ import { useOptions } from '@/app/hooks/use-options'
 import { subsonic } from '@/service/subsonic'
 import { useIsPlaylistPlaying, usePlayerActions } from '@/store/player.store'
 import { usePlaylists, useRemovePlaylist } from '@/store/playlists.store'
+import { useShareDialog } from '@/store/ui.store'
 import { PlaybackSource } from '@/types/playerContext'
 import { Playlist, PlaylistWithEntries } from '@/types/responses/playlist'
 import { ISong } from '@/types/responses/song'
@@ -39,6 +40,7 @@ export function PlaylistOptions({
     playlist.id,
   )
   const { togglePlayPause } = usePlayerActions()
+  const { setTarget, setModalOpen } = useShareDialog()
 
   function handleEdit() {
     setData({
@@ -147,6 +149,22 @@ export function PlaylistOptions({
         />
       </DownloadOptionHandler>
       <DropdownMenuSeparator />
+      <OptionsButtons.Share
+        variant={variant}
+        onClick={(e) => {
+          e.stopPropagation()
+          setTarget({
+            type: 'playlist',
+            id: playlist.id,
+            title: playlist.name,
+            subtitle:
+              'songCount' in playlist
+                ? `${playlist.songCount} songs`
+                : undefined,
+          })
+          setModalOpen(true)
+        }}
+      />
       <OptionsButtons.EditPlaylist
         variant={variant}
         onClick={(e) => {

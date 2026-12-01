@@ -9,6 +9,7 @@ import {
   PlayIcon,
   PlusIcon,
   PodcastIcon,
+  Share2,
   Trash,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -143,6 +144,19 @@ function RemoveFromPlaylist({
   )
 }
 
+function Share({ variant = 'dropdown', ...props }: DropdownMenuItemProps) {
+  const { t } = useTranslation()
+
+  return (
+    <MenuItemFactory
+      variant={variant}
+      icon={<Share2 className="mr-2 h-4 w-4" />}
+      label={t('options.share')}
+      {...props}
+    />
+  )
+}
+
 function SongInfo({ variant = 'dropdown', ...props }: DropdownMenuItemProps) {
   const { t } = useTranslation()
 
@@ -205,6 +219,7 @@ export const OptionsButtons = {
   RemovePlaylist,
   RemoveFromPlaylist,
   SongInfo,
+  Share,
   MarkAsPlayed,
   GotoPodcast,
 }

@@ -397,31 +397,7 @@
     "noSongPlaying": "Kein Lied wird abgespielt",
     "noRadioPlaying": "Kein Radio wird abgespielt",
     "tooltips": {
-      "shuffle": {
-        "enable": "Zufallswiedergabe aktivieren",
-        "disable": "Zufallswiedergabe deaktivieren"
-      },
-      "previous": "Vorheriges",
-      "play": "Abspielen",
-      "pause": "Pause",
-      "next": "Nächstes",
-      "repeat": {
-        "enable": "Wiederholen aktivieren",
-        "enableOne": "Einmal wiederholen aktivieren",
-        "disable": "Wiederholen deaktivieren"
-      },
-      "like": "{{song}} von {{artist}} gefällt mir",
-      "dislike": "Gefällt mir von {{song}} von {{artist}} entfernen",
-      "forward": "Spule {{amount}} Sekunden vorwärts",
-      "volume": {
-        "mute": "Stumm",
-        "unmute": "Lautschalten"
-      },
-      "miniPlayer": {
-        "open": "Miniplayer öffnen",
-        "close": "Miniplayer schließen"
-      },
-      "rewind": "Spule {{amount}} Sekunden zurück"
+      "share": "{{song}} von {{artist}} teilen"
     }
   },
   "options": {
@@ -443,7 +419,8 @@
       "podcast": "Zum Podcast gehen",
       "episode": "Zu Episode gehen"
     },
-    "markAsPlayed": "Als gespielt markieren"
+    "markAsPlayed": "Als gespielt markieren",
+    "share": "Teilen"
   },
   "time": {
     "days_one": "{{days}} Tag",
@@ -800,5 +777,26 @@
       "shuffleTracks": "Titel zufällig",
       "shuffleAlbums": "Alben zufällig"
     }
+  },
+  "share": {
+    "title": "Teilen",
+    "publicLink": "Öffentlicher Link",
+    "creating": "Link wird erstellt…",
+    "unavailable": "Link nicht verfügbar",
+    "copy": "Link kopieren",
+    "copyApp": "Aonsoku-Link kopieren",
+    "copied": "Öffentlicher Link kopiert",
+    "copiedApp": "Aonsoku-Link kopiert",
+    "copyError": "Zugriff auf die Zwischenablage fehlgeschlagen",
+    "open": "Im Browser öffnen",
+    "expires": "Gültig bis",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "never": "Nie",
+    "error": "Share-Link konnte nicht erstellt werden — dieser Server unterstützt eventuell kein Teilen.",
+    "hint": "Der Aonsoku-Link öffnet den Eintrag direkt in der App.",
+    "email": "E-Mail",
+    "emailSubject": "{{title}} auf bratzify",
+    "emailBody": "Ich teile \"{{title}}\" mit dir: {{url}}"
   }
 }

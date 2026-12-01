@@ -32,6 +32,7 @@ import { PodcastInfo } from './podcast-info'
 import { PodcastPlaybackRate } from './podcast-playback-rate'
 import { PlayerProgress } from './progress'
 import { PlayerQueueButton } from './queue-button'
+import { PlayerShareButton } from './share-button'
 import { PlayerVolume } from './volume'
 
 const MemoTrackInfo = memo(TrackInfo)
@@ -41,6 +42,7 @@ const MemoPlayerControls = memo(PlayerControls)
 const MemoPlayerProgress = memo(PlayerProgress)
 const MemoPlayerLikeButton = memo(PlayerLikeButton)
 const MemoPlayerQueueButton = memo(PlayerQueueButton)
+const MemoPlayerShareButton = memo(PlayerShareButton)
 const MemoPlayerClearQueueButton = memo(PlayerClearQueueButton)
 const MemoPlayerVolume = memo(PlayerVolume)
 const MemoPlayerExpandButton = memo(PlayerExpandButton)
@@ -242,6 +244,7 @@ export function Player() {
             )}
             {isSong && (
               <>
+                <MemoPlayerShareButton disabled={!song} />
                 <MemoLyricsButton disabled={!song} />
                 <MemoPlayerQueueButton disabled={!song} />
               </>

@@ -7,6 +7,7 @@ import { ping } from './ping'
 import { playlists } from './playlists'
 import { radios } from './radios'
 import { scrobble } from './scrobble'
+import { share } from './share'
 import { search } from './search'
 import { songs } from './songs'
 import { star } from './star'
@@ -20,6 +21,7 @@ export const subsonic = {
   playlists,
   radios,
   scrobble,
+  share,
   search,
   songs,
   star,

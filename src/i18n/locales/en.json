@@ -423,31 +423,7 @@
     "noSongPlaying": "No song playing",
     "noRadioPlaying": "No radio playing",
     "tooltips": {
-      "shuffle": {
-        "enable": "Enable shuffle",
-        "disable": "Disable shuffle"
-      },
-      "rewind": "Rewind {{amount}} seconds",
-      "previous": "Previous",
-      "play": "Play",
-      "pause": "Pause",
-      "forward": "Forward {{amount}} seconds",
-      "next": "Next",
-      "repeat": {
-        "enable": "Enable repeat",
-        "enableOne": "Enable repeat one",
-        "disable": "Disable repeat"
-      },
-      "like": "Like {{song}} by {{artist}}",
-      "dislike": "Remove like from {{song}} by {{artist}}",
-      "miniPlayer": {
-        "open": "Open Miniplayer",
-        "close": "Close Miniplayer"
-      },
-      "volume": {
-        "mute": "Mute",
-        "unmute": "Unmute"
-      }
+      "share": "Share {{song}} by {{artist}}"
     }
   },
   "options": {
@@ -469,7 +445,8 @@
     "goto": {
       "episode": "Go to episode",
       "podcast": "Go to podcast"
-    }
+    },
+    "share": "Share"
   },
   "radios": {
     "label": "Radio",
@@ -824,5 +801,26 @@
       "y": "1 year",
       "yy": "%d years"
     }
+  },
+  "share": {
+    "title": "Share",
+    "publicLink": "Public link",
+    "creating": "Creating link…",
+    "unavailable": "Link unavailable",
+    "copy": "Copy link",
+    "copyApp": "Copy Aonsoku link",
+    "copied": "Public link copied",
+    "copiedApp": "Aonsoku link copied",
+    "copyError": "Couldn't access the clipboard",
+    "open": "Open in browser",
+    "expires": "Expires",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "never": "Never",
+    "error": "Couldn't create a share link — this server may not support sharing.",
+    "hint": "Open the Aonsoku link to jump straight to it in the app.",
+    "email": "Email",
+    "emailSubject": "{{title}} on bratzify",
+    "emailBody": "I'm sharing \"{{title}}\" with you: {{url}}"
   }
 }

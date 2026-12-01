@@ -3,6 +3,7 @@ import { DownloadOptionHandler } from '@/app/components/options/download-handler
 import { ContextMenuSeparator } from '@/app/components/ui/context-menu'
 import { useOptions } from '@/app/hooks/use-options'
 import { useAppStore } from '@/store/app.store'
+import { useShareDialog } from '@/store/ui.store'
 import { ISong } from '@/types/responses/song'
 import { AddToPlaylistSubMenu } from './add-to-playlist'
 
@@ -28,6 +29,7 @@ export function SongMenuOptions({
     isOnPlaylistPage,
   } = useOptions()
   const hidePlaylistsSection = useAppStore().pages.hidePlaylistsSection
+  const { setTarget, setModalOpen } = useShareDialog()
   const songIndexes = [index.toString()]
 
   return (
@@ -82,6 +84,19 @@ export function SongMenuOptions({
         onClick={(e) => {
           e.stopPropagation()
           openSongInfo(song.id)
+        }}
+      />
+      <OptionsButtons.Share
+        variant={variant}
+        onClick={(e) => {
+          e.stopPropagation()
+          setTarget({
+            type: 'song',
+            id: song.id,
+            title: song.title,
+            subtitle: song.artist,
+          })
+          setModalOpen(true)
         }}
       />
     </>

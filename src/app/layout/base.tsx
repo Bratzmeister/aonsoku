@@ -4,6 +4,7 @@ import { FullscreenMode } from '@/app/components/fullscreen/page'
 import { Player } from '@/app/components/player/player'
 import { CreatePlaylistDialog } from '@/app/components/playlist/form-dialog'
 import { RemovePlaylistDialog } from '@/app/components/playlist/remove-dialog'
+import { ShareDialog } from '@/app/components/share/share-dialog'
 import { AppSidebar } from '@/app/components/sidebar/app-sidebar'
 import { SongInfoDialog } from '@/app/components/song/info-dialog'
 import {
@@ -32,6 +33,7 @@ export default function BaseLayout() {
         <MemoPlayer />
       </MainSidebarProvider>
       <MemoSongInfoDialog />
+      <ShareDialog />
       <MemoRemovePlaylistDialog />
       <MemoMainDrawerPage />
       <CreatePlaylistDialog />

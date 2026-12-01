@@ -7,6 +7,7 @@ import {
 } from '@/app/components/ui/dropdown-menu'
 import { useOptions } from '@/app/hooks/use-options'
 import { useAppStore } from '@/store/app.store'
+import { useShareDialog } from '@/store/ui.store'
 import { SingleAlbum } from '@/types/responses/album'
 
 interface AlbumOptionsProps {
@@ -15,6 +16,7 @@ interface AlbumOptionsProps {
 
 export function AlbumOptions({ album }: AlbumOptionsProps) {
   const hidePlaylistsSection = useAppStore().pages.hidePlaylistsSection
+  const { setTarget, setModalOpen } = useShareDialog()
   const {
     playNext,
     playLast,
@@ -68,6 +70,18 @@ export function AlbumOptions({ album }: AlbumOptionsProps) {
       <DownloadOptionHandler>
         <OptionsButtons.Download onClick={handleDownload} />
       </DownloadOptionHandler>
+      <DropdownMenuSeparator />
+      <OptionsButtons.Share
+        onClick={() => {
+          setTarget({
+            type: 'album',
+            id: album.id,
+            title: album.name,
+            subtitle: album.artist,
+          })
+          setModalOpen(true)
+        }}
+      />
     </>
   )
 }

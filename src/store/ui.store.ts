@@ -27,6 +27,26 @@ export const useUiStore = createWithEqualityFn<IUiContext>()(
             })
           },
         },
+        share: {
+          target: null,
+          setTarget: (target) => {
+            set((state) => {
+              state.share.target = target
+            })
+          },
+          modalOpen: false,
+          setModalOpen: (open) => {
+            set((state) => {
+              state.share.modalOpen = open
+            })
+          },
+          reset: () => {
+            set((state) => {
+              state.share.target = null
+              state.share.modalOpen = false
+            })
+          },
+        },
       })),
       {
         name: 'ui_store',
@@ -36,3 +56,5 @@ export const useUiStore = createWithEqualityFn<IUiContext>()(
 )
 
 export const useSongInfo = () => useUiStore((state) => state.songInfo)
+
+export const useShareDialog = () => useUiStore((state) => state.share)
