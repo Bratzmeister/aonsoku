@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link as LinkIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { AppIcon } from '@/app/components/app-icon'
 import { MultiBadge } from '@/app/components/ui/badge'
@@ -9,7 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/app/components/ui/dialog'
-import githubIcon from '@/assets/icons/github-mark-white.svg'
 import { subsonic } from '@/service/subsonic'
 import { getAppInfo } from '@/utils/appName'
 import { queryKeys } from '@/utils/queryKeys'
@@ -82,7 +82,7 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
               target="_blank"
               rel="nofollow noreferrer"
             >
-              <img src={githubIcon} alt="Source" className="size-4 mr-2" />
+              <LinkIcon className="size-4 mr-2" />
               Source
             </a>
           </div>
