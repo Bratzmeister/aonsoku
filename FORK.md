@@ -130,20 +130,3 @@ The ebuild installs the extracted AppImage into `/opt/aonsoku`, creates `/usr/bi
 desktop entry, and removes the bundled `app-update.yml` so electron-updater cannot overwrite
 Portage-owned files. Restart Aonsoku afterwards; the running process keeps the old binary until
 relaunched.
-
-## GitHub mirror CI
-
-The GitHub mirror only runs `windows-signpath.yml` (manual dispatch), which is what SignPath uses
-for the trusted build. Upstream's `publish-docker.yml` and `release.yml` were removed: the Docker
-image (GHCR) is an upstream deployment artifact we never use, and desktop releases are built here
-and published on Forgejo, so their tag-triggered failures were pure noise.
-
-## Windows code signing
-
-Windows installers are signed through the **SignPath Foundation** free open-source program.
-The GitHub mirror (`Bratzmeister/aonsoku`) carries a `Windows signed build` workflow that builds the
-NSIS installer and submits it to SignPath; `scripts/signpath-sign.sh` does the same through the
-SignPath REST API from bratzstation. Setup details: `signpath/README.md`.
-
-Builds without signing credentials are still produced (unsigned) — the signing step is guarded by
-the presence of the SignPath project variables.

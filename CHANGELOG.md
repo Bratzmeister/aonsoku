@@ -64,7 +64,7 @@ All notable changes to the bratzify Aonsoku fork. Versions follow the upstream
   Forgejo `latest` release, so installed forks can no longer update themselves
   into upstream.
 - Linux AppImage, Windows NSIS/portable zip and macOS x64/arm64 zips published;
-  all unsigned while the SignPath Foundation application is pending.
+  all unsigned (no code signing certificate; the SignPath Foundation application was denied).
 
 ## 0.15.0 — 2026-12-01
 
