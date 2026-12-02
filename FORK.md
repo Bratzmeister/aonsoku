@@ -89,36 +89,34 @@ macOS builds are unsigned (ad-hoc signing is not possible on Linux); Windows bui
 too, so SmartScreen/Gatekeeper will show the usual warning. macOS x64 and arm64 are both included
 in `latest-mac.yml`, electron-updater picks the right one.
 
-## Release / auto-update
+## Releases, history and changelog
 
-Every build that should reach installed clients needs a Forgejo release tagged **`latest`** with
-the assets for all platforms:
+- Every version gets a permanent **`v<version>`** release with the platform installers and a
+  `SHA512SUMS-<version>.txt`; these releases are never deleted or rewritten.
+- The rolling **`latest`** release is only the electron-updater feed target. Its body is updated and
+  its assets are replaced on each release; clients on an older version pick it up from
+  `releases/download/latest/latest-*.yml`.
+- `CHANGELOG.md` holds the human-readable history; release bodies are generated from its sections.
+- Publish with:
+  ```
+  scripts/release-forgejo.py --version 0.15.3 [--update-latest]
+  ```
+  Without `--update-latest` it only creates/updates the versioned release (safe default). With it,
+  it also replaces the assets on `latest`. Neither path deletes a versioned release.
 
-- Linux: `Aonsoku-v<version>-linux-x86_64.AppImage`, `latest-linux.yml`
-- Windows: `Aonsoku-v<version>-win-x64.exe`, `latest.yml`, `.exe.blockmap` (and optionally the
-  portable `-win-x64.zip`)
-- macOS: `Aonsoku-v<version>-mac-x64.zip`, `Aonsoku-v<version>-mac-arm64.zip`, `latest-mac.yml`
-  (plus the `.zip.blockmap` files)
+## Install / upgrade (Portage)
 
-The generic updater URL is fixed, so replacing the assets of the `latest` release is enough —
-clients on an older version pick it up on the next update check. The release must stay publicly
-downloadable (instance allows anonymous read of public repos).
-
-## Install on the desktop
-
-The desktop (`weilichskann`) runs the extracted AppImage from `/opt/aonsoku`, launched through
-`/usr/bin/aonsoku` (`exec env APPDIR=/opt/aonsoku /opt/aonsoku/AppRun --no-sandbox "$@"`) and the
-KDE entry `/usr/share/applications/aonsoku.desktop`.
-
-To upgrade:
+The desktop runs `media-sound/aonsoku` from `bratzlay`, not a hand-extracted AppImage:
 
 ```
-cd /tmp && rm -rf aon && mkdir aon && cd aon
-~/Applications/Aonsoku-v<version>-linux-x86_64.AppImage --appimage-extract
-sudo rsync -a --delete squashfs-root/ /opt/aonsoku/
+sudo emaint sync -r bratzlay
+sudo emerge -u media-sound/aonsoku
 ```
 
-Restart Aonsoku afterwards; the running process keeps the old binary until relaunched.
+The ebuild installs the extracted AppImage into `/opt/aonsoku`, creates `/usr/bin/aonsoku` and the
+desktop entry, and removes the bundled `app-update.yml` so electron-updater cannot overwrite
+Portage-owned files. Restart Aonsoku afterwards; the running process keeps the old binary until
+relaunched.
 
 ## Windows code signing
 
