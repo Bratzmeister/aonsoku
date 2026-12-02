@@ -4,6 +4,16 @@ All notable changes to the bratzify Aonsoku fork. Versions follow the upstream
 `0.15.x` line; the fork's own builds are published as versioned releases on
 `https://gitgud.bratzmeister.wtf/bratzmeister/aonsoku/releases`.
 
+## 0.15.4 — 2026-12-02
+
+### Added
+
+- Dedicated **visualizer mode** (Big Player toolbar button, Settings -> Appearance, `V`/click to
+  cycle): retro Winamp/AIMP-style full-screen visuals over the audio graph — spectrum analyzer
+  with peak caps and false-colour gradient, phosphor oscilloscope, pixel fire, and a low-res
+  Milkdrop-ish plasma. CRT scanlines, vignette and a monochrome HUD with track info.
+- Space pauses/plays, Esc closes; the chosen visual persists.
+
 ## 0.15.3 — 2026-12-02
 
 ### Added

@@ -27,6 +27,14 @@ export const useUiStore = createWithEqualityFn<IUiContext>()(
             })
           },
         },
+        visualizerMode: {
+          open: false,
+          setOpen: (open) => {
+            set((state) => {
+              state.visualizerMode.open = open
+            })
+          },
+        },
         share: {
           target: null,
           setTarget: (target) => {
@@ -58,3 +66,6 @@ export const useUiStore = createWithEqualityFn<IUiContext>()(
 export const useSongInfo = () => useUiStore((state) => state.songInfo)
 
 export const useShareDialog = () => useUiStore((state) => state.share)
+
+export const useVisualizerMode = () =>
+  useUiStore((state) => state.visualizerMode)

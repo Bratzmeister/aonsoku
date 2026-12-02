@@ -30,6 +30,19 @@ The Electron app registers the `aonsoku://` protocol (already used by the bratzi
 - web links to the server containing `#/library/albums/<id>` or `#/library/playlists/<id>` are opened
   in the app as well.
 
+### Visualizer mode
+
+A dedicated full-screen retro visualizer, opened from the Big Player toolbar
+(`visualizer-mode-button`), Settings -> Appearance, or by pressing `V` while it is open:
+
+- **Spectrum Analyzer** — Winamp-style bars with peak caps and a green/yellow/red gradient.
+- **Oscilloscope** — phosphor waveform with grid and ghost trace.
+- **Inferno** — AIMP-ish flame columns driven by the spectrum.
+- **Milkdrop Plasma** — low-resolution psychedelic plasma with a waveform overlay.
+
+CRT scanlines, a vignette and a monochrome HUD sit above the canvas; click the screen or press `V`
+to cycle, Space pauses/plays, Esc closes. The selected style persists.
+
 ### Big Player visualizer
 A Grimes-ish holographic spectrum fills the Big Player backdrop: mirrored neon ring driven by
 the Web Audio analyser, chromatic ghost rings, drifting particles and a synthetic perspective
