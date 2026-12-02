@@ -4,7 +4,7 @@ import { FullscreenControls } from './controls'
 import { LikeButton } from './like-button'
 import { FullscreenProgress } from './progress'
 import { FullscreenSettings } from './settings'
-import { VisualizerModeButton } from './visualizer-button'
+import { VisualizerStyleButton } from './visualizer-style-button'
 import { VolumeContainer } from './volume-container'
 
 export function FullscreenPlayer() {
@@ -17,7 +17,7 @@ export function FullscreenPlayer() {
         <div className="w-[200px] flex items-center gap-2 justify-start">
           <CloseFullscreenButton />
           <FullscreenSettings />
-          <VisualizerModeButton />
+          <VisualizerStyleButton />
         </div>
 
         <div className="flex flex-1 justify-center items-center gap-2">

@@ -10,15 +10,23 @@ import {
   HeaderTitle,
   Root,
 } from '@/app/components/settings/section'
-import { Button } from '@/app/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/app/components/ui/select'
 import { Switch } from '@/app/components/ui/switch'
-import { useVisualizerMode } from '@/store/ui.store'
-import { useVisualizerStore } from '@/store/visualizer.store'
+import {
+  useVisualizerStore,
+  VISUALIZER_STYLES,
+  type VisualizerStyle,
+} from '@/store/visualizer.store'
 
 export function VisualizerSettings() {
   const { t } = useTranslation()
-  const { enabled, setEnabled } = useVisualizerStore()
-  const { setOpen } = useVisualizerMode()
+  const { enabled, style, setEnabled, setStyle } = useVisualizerStore()
 
   return (
     <Root>
@@ -39,12 +47,24 @@ export function VisualizerSettings() {
         </ContentItem>
         <ContentItem>
           <ContentItemTitle>
-            {t('settings.appearance.visualizer.mode.label')}
+            {t('settings.appearance.visualizer.style.label')}
           </ContentItemTitle>
           <ContentItemForm>
-            <Button variant="secondary" onClick={() => setOpen(true)}>
-              {t('settings.appearance.visualizer.mode.button')}
-            </Button>
+            <Select
+              value={style}
+              onValueChange={(value) => setStyle(value as VisualizerStyle)}
+            >
+              <SelectTrigger className="w-[220px] h-9">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {VISUALIZER_STYLES.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {t(`settings.appearance.visualizer.styles.${item}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </ContentItemForm>
         </ContentItem>
       </Content>

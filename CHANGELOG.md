@@ -4,6 +4,17 @@ All notable changes to the bratzify Aonsoku fork. Versions follow the upstream
 `0.15.x` line; the fork's own builds are published as versioned releases on
 `https://gitgud.bratzmeister.wtf/bratzmeister/aonsoku/releases`.
 
+## 0.15.5 — 2026-12-02
+
+### Changed
+
+- The retro visualizers are now part of the existing **Big Player** view instead of a separate
+  full-screen mode: the Halo ring, Spectrum analyzer, Oscilloscope, Inferno and Milkdrop Plasma
+  are styles of the same backdrop.
+- A visualizer button in the Big Player toolbar cycles the style; Settings -> Appearance ->
+  Visualizer also has a style selector. The separate visualizer overlay, its keyboard handling
+  and its settings button were removed.
+
 ## 0.15.4 — 2026-12-02
 
 ### Added

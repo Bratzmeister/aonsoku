@@ -33,4 +33,4 @@ env-config.js
 
 out
 
-.pnpm-store/*
+.pnpm-store/**.tsbuildinfo

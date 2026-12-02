@@ -1,10 +1,5 @@
 import { ShareTarget } from '@/types/responses/share'
 
-interface IVisualizerMode {
-  open: boolean
-  setOpen: (open: boolean) => void
-}
-
 interface IShareDialog {
   target: ShareTarget | null
   setTarget: (target: ShareTarget) => void
@@ -24,5 +19,4 @@ interface ISongInfo {
 export interface IUiContext {
   songInfo: ISongInfo
   share: IShareDialog
-  visualizerMode: IVisualizerMode
 }

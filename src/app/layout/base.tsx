@@ -11,7 +11,6 @@ import {
   MainSidebarInset,
   MainSidebarProvider,
 } from '@/app/components/ui/main-sidebar'
-import { VisualizerMode } from '@/app/components/visualizer/mode'
 import { Header } from '@/app/layout/header'
 import { MainRoutes } from './main'
 
@@ -39,7 +38,6 @@ export default function BaseLayout() {
       <MemoMainDrawerPage />
       <CreatePlaylistDialog />
       <MemoFullscreenMode />
-      <VisualizerMode />
     </div>
   )
 }

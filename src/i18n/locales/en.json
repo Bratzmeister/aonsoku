@@ -373,7 +373,7 @@
     "playing": "Playing now",
     "lyrics": "Lyrics",
     "switchButton": "Switch to Big Player",
-    "visualizerMode": "Visualizer mode"
+    "visualizer": "Change visualizer"
   },
   "logout": {
     "dialog": {
@@ -631,13 +631,19 @@
       },
       "visualizer": {
         "group": "Visualizer",
-        "description": "Audio-reactive backdrop for the Big Player. Neon spectrum ring, drifting particles and a synthetic grid.",
+        "description": "Audio-reactive backdrop for the Big Player. Choose the look and cycle it from the player toolbar.",
         "bigPlayer": {
           "label": "Show visualizer in Big Player"
         },
-        "mode": {
-          "label": "Visualizer mode",
-          "button": "Open visualizer mode"
+        "style": {
+          "label": "Visualizer style"
+        },
+        "styles": {
+          "halo": "Halo",
+          "bars": "Spectrum analyzer",
+          "scope": "Oscilloscope",
+          "fire": "Inferno",
+          "plasma": "Milkdrop plasma"
         }
       }
     },
@@ -835,9 +841,5 @@
     "emailSubject": "{{title}} on bratzify",
     "emailBody": "I'm sharing \"{{title}}\" with you: {{url}}",
     "download": "Download file"
-  },
-  "visualizerMode": {
-    "next": "Next visual",
-    "close": "Close visualizer"
   }
 }
