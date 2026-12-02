@@ -1,7 +1,14 @@
-import { Copy, Loader2, Mail, SquareArrowOutUpRight } from 'lucide-react'
+import {
+  Copy,
+  Download,
+  Loader2,
+  Mail,
+  SquareArrowOutUpRight,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
+import { getDownloadUrl } from '@/api/httpClient'
 import { Button } from '@/app/components/ui/button'
 import {
   Dialog,
@@ -18,8 +25,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/app/components/ui/select'
+import { useDownload } from '@/app/hooks/use-download'
 import { subsonic } from '@/service/subsonic'
 import { useShareDialog } from '@/store/ui.store'
+import { isDesktop } from '@/utils/desktop'
 
 const EXPIRY_OPTIONS = ['1', '7', '30', '0']
 
@@ -30,6 +39,7 @@ function appLinkFor(type: string, id: string) {
 export function ShareDialog() {
   const { t } = useTranslation()
   const { target, modalOpen, setModalOpen, reset } = useShareDialog()
+  const { downloadBrowser, downloadDesktop } = useDownload()
   const [expiry, setExpiry] = useState('7')
   const [link, setLink] = useState('')
   const [loading, setLoading] = useState(false)
@@ -110,6 +120,17 @@ export function ShareDialog() {
 
   function handleOpenBrowser() {
     if (link) window.open(link, '_blank')
+  }
+
+  function handleDownload() {
+    if (!target || target.type !== 'song') return
+
+    const url = getDownloadUrl(target.id)
+    if (isDesktop()) {
+      downloadDesktop(url, target.id)
+    } else {
+      downloadBrowser(url, target.id)
+    }
   }
 
   const expiryLabel = (value: string) => {
@@ -205,6 +226,17 @@ export function ShareDialog() {
             <Mail className="h-4 w-4" />
             {t('share.email')}
           </Button>
+          {target?.type === 'song' && (
+            <Button
+              variant="outline"
+              className="gap-2"
+              onClick={handleDownload}
+              data-testid="share-download"
+            >
+              <Download className="h-4 w-4" />
+              {t('share.download')}
+            </Button>
+          )}
           <span className="text-xs text-muted-foreground">
             {t('share.hint')}
           </span>

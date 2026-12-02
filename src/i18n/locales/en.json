@@ -828,6 +828,7 @@
     "hint": "Open the Aonsoku link to jump straight to it in the app.",
     "email": "Email",
     "emailSubject": "{{title}} on bratzify",
-    "emailBody": "I'm sharing \"{{title}}\" with you: {{url}}"
+    "emailBody": "I'm sharing \"{{title}}\" with you: {{url}}",
+    "download": "Download file"
   }
 }

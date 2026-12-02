@@ -13,7 +13,9 @@ Every song, album, playlist and the player bar now have a **Share** action. It o
 
 - creates a **public Navidrome share link** through the Subsonic `createShare` API
   (`https://<server>/share/<id>`), with a 1 day, 7 day, 30 day or unlimited expiry,
-- offers **Copy link**, **Open in browser** and **Email**,
+- offers **Copy link**, **Open in browser**, **Email** and, for songs, **Download file**
+  (original file via the Subsonic `download` endpoint, saved through electron-dl to the
+  user's Downloads folder),
 - creates an **Aonsoku deep link** (`aonsoku://open?type=album&id=…`) that opens the same item
   directly in a friend's Aonsoku instance.
 
