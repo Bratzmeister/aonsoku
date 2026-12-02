@@ -50,7 +50,7 @@ export function AudioPlayer({
     return audioVolume * gain
   }, [replayGain, replayGainEnabled, volume])
 
-  const { resumeContext, setupGain } = useAudioContext(audioRef.current)
+  const { resumeContext, setupGain } = useAudioContext(audioRef)
 
   const ignoreGain = !isSong || replayGainError
 

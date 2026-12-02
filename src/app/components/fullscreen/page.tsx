@@ -6,6 +6,7 @@ import { FullscreenBackdrop } from './backdrop'
 import { FullscreenDragHandler } from './drag-handler'
 import { FullscreenPlayer } from './player'
 import { FullscreenTabs } from './tabs'
+import { FullscreenVisualizer } from './visualizer'
 
 const MemoFullscreenBackdrop = memo(FullscreenBackdrop)
 
@@ -31,6 +32,7 @@ export function FullscreenMode() {
         aria-describedby={undefined}
       >
         <MemoFullscreenBackdrop />
+        <FullscreenVisualizer />
         <FullscreenDragHandler />
         <div className="absolute inset-0 flex flex-col p-0 2xl:p-8 pt-10 2xl:pt-12 w-full h-full gap-4 bg-black/0 z-10">
           {/* First Row */}

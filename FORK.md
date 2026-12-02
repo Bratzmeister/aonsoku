@@ -28,6 +28,14 @@ The Electron app registers the `aonsoku://` protocol (already used by the bratzi
 - web links to the server containing `#/library/albums/<id>` or `#/library/playlists/<id>` are opened
   in the app as well.
 
+### Big Player visualizer
+A Grimes-ish holographic spectrum fills the Big Player backdrop: mirrored neon ring driven by
+the Web Audio analyser, chromatic ghost rings, drifting particles and a synthetic perspective
+grid. It reads the audio graph that already exists for ReplayGain (source → gain → analyser →
+destination), so it does not affect playback. Toggle it under **Settings → Appearance →
+Visualizer**; it falls back to a slow synthetic aurora when nothing is playing or the context is
+suspended.
+
 ### Autoplay
 
 When the play queue ends the player continues with a similar-songs radio chain instead of stopping

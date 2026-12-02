@@ -627,6 +627,13 @@
           "label": "Big Player",
           "blurSize": "Image Blur Size"
         }
+      },
+      "visualizer": {
+        "group": "Visualizer",
+        "description": "Audio-reactive backdrop for the Big Player. Neon spectrum ring, drifting particles and a synthetic grid.",
+        "bigPlayer": {
+          "label": "Show visualizer in Big Player"
+        }
       }
     },
     "audio": {
