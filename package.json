@@ -1,10 +1,10 @@
 {
   "name": "aonsoku",
   "private": true,
-  "version": "0.15.0",
-  "description": "A modern desktop client for Navidrome/Subsonic servers.",
+  "version": "0.15.1",
+  "description": "Aonsoku (bratzify fork) — a modern desktop client for Navidrome/Subsonic servers.",
   "author": {
-    "name": "Victor Alves"
+    "name": "Victor Alves (upstream) / bratzmeister fork"
   },
   "main": "./out/main/index.js",
   "type": "module",
@@ -33,7 +33,8 @@
     "prepare": "husky"
   },
   "repository": {
-    "url": "https://github.com/victoralvesf/aonsoku"
+    "type": "git",
+    "url": "https://gitgud.bratzmeister.wtf/bratzmeister/aonsoku"
   },
   "dependencies": {
     "@chriscodesthings/random-css-hex-color": "^1.1.0",

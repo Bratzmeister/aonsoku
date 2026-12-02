@@ -1,6 +1,6 @@
 appId: com.victoralvesf.aonsoku
 productName: Aonsoku
-copyright: Copyright © 2026 Victor Alves
+copyright: Copyright © 2026 Victor Alves; bratzify fork by bratzmeister
 icon: ./build/icon.ico
 artifactName: '${productName}-v${version}-${os}-${arch}.${ext}'
 
@@ -57,7 +57,7 @@ linux:
         - x64
         - arm64
     - deb
-  maintainer: victoralvesf
+  maintainer: bratzmeister
   category: AudioVideo
   synopsis: 'A modern desktop music client for Navidrome and OpenSubsonic servers.'
 
@@ -65,6 +65,5 @@ npmRebuild: true
 nativeRebuilder: legacy
 
 publish:
-  provider: github
-  owner: victoralvesf
-  repo: aonsoku
+  provider: generic
+  url: https://gitgud.bratzmeister.wtf/bratzmeister/aonsoku/releases/download/latest

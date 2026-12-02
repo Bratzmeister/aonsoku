@@ -46,6 +46,9 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2 h-full text-sm">
               <span className="text-xs font-medium">{t('about.client')}</span>
+              <span className="text-xs text-muted-foreground">
+                bratzify fork — autoplay, aonsoku:// deep links and share links
+              </span>
               <div className="flex flex-col gap-1 justify-center text-muted-foreground">
                 <div className="flex gap-2">
                   <MultiBadge label={t('about.version')}>{version}</MultiBadge>
@@ -79,8 +82,8 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
               target="_blank"
               rel="nofollow noreferrer"
             >
-              <img src={githubIcon} alt="Github" className="size-4 mr-2" />
-              Github
+              <img src={githubIcon} alt="Source" className="size-4 mr-2" />
+              Source
             </a>
           </div>
         </DialogFooter>
