@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for the Windows NSIS installer.
+
+  The GitHub Actions workflow uploads the unsigned installer as a raw (non-zip) workflow
+  artifact, so the root element is a single <pe-file>. Once the project is approved, this file
+  is uploaded as the project's artifact configuration (slug remembered in
+  docs/signpath.md).
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <pe-file path="Aonsoku-v*-win-x64.exe">
+    <authenticode-sign />
+  </pe-file>
+</artifact-configuration>

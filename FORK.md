@@ -109,3 +109,13 @@ sudo rsync -a --delete squashfs-root/ /opt/aonsoku/
 ```
 
 Restart Aonsoku afterwards; the running process keeps the old binary until relaunched.
+
+## Windows code signing
+
+Windows installers are signed through the **SignPath Foundation** free open-source program.
+The GitHub mirror (`Bratzmeister/aonsoku`) carries a `Windows signed build` workflow that builds the
+NSIS installer and submits it to SignPath; `scripts/signpath-sign.sh` does the same through the
+SignPath REST API from bratzstation. Setup details: `signpath/README.md`.
+
+Builds without signing credentials are still produced (unsigned) — the signing step is guarded by
+the presence of the SignPath project variables.
