@@ -4,12 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Create a GitHub release with this tag (e.g. v0.15.1); empty = artifact only'
+        description: 'Create a GitHub release with this tag (e.g. v0.15.6); empty = artifact only'
         required: false
         default: ''
-  push:
-    tags:
-      - 'v*'
 
 permissions:
   actions: read

@@ -131,6 +131,13 @@ desktop entry, and removes the bundled `app-update.yml` so electron-updater cann
 Portage-owned files. Restart Aonsoku afterwards; the running process keeps the old binary until
 relaunched.
 
+## GitHub mirror CI
+
+The GitHub mirror only runs `windows-signpath.yml` (manual dispatch), which is what SignPath uses
+for the trusted build. Upstream's `publish-docker.yml` and `release.yml` were removed: the Docker
+image (GHCR) is an upstream deployment artifact we never use, and desktop releases are built here
+and published on Forgejo, so their tag-triggered failures were pure noise.
+
 ## Windows code signing
 
 Windows installers are signed through the **SignPath Foundation** free open-source program.
