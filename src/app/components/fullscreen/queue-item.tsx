@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ComponentPropsWithRef } from 'react'
+import { ComponentPropsWithRef, DragEvent, useState } from 'react'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
 import { EqualizerBars } from '@/app/components/icons/equalizer-bars'
 import { ImageLoader } from '@/app/components/image-loader'
@@ -11,6 +11,7 @@ type QueueItemProps = ComponentPropsWithRef<'div'> & {
   song: ISong
   index: number
   isPlaying: boolean
+  onReorder?: (fromIndex: number, toIndex: number) => void
 }
 
 export function QueueItem({
@@ -18,19 +19,58 @@ export function QueueItem({
   isPlaying,
   index,
   style,
+  onReorder,
   ...props
 }: QueueItemProps) {
+  const [dragging, setDragging] = useState(false)
+  const [dragOver, setDragOver] = useState(false)
+
+  function handleDragStart(event: DragEvent<HTMLDivElement>) {
+    if (!onReorder) return
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/plain', String(index))
+    setDragging(true)
+  }
+
+  function handleDragOver(event: DragEvent<HTMLDivElement>) {
+    if (!onReorder) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = 'move'
+    setDragOver(true)
+  }
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    if (!onReorder) return
+    event.preventDefault()
+    setDragOver(false)
+    setDragging(false)
+    const from = Number(event.dataTransfer.getData('text/plain'))
+    if (!Number.isNaN(from) && from !== index) onReorder(from, index)
+  }
+
   return (
     <div
       className={clsx([
         'flex items-center w-[calc(100%-10px)] h-16 text-sm rounded-md cursor-pointer',
         'bg-black/0 hover:bg-foreground/20',
         'data-[state=active]:bg-foreground data-[state=active]:text-secondary',
+        onReorder && 'cursor-grab active:cursor-grabbing',
+        dragging && 'opacity-40',
+        dragOver && 'ring-2 ring-primary/70 ring-inset',
       ])}
       style={{
         backfaceVisibility: 'visible',
         willChange: 'background-color',
         ...style,
+      }}
+      draggable={!!onReorder}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={handleDrop}
+      onDragEnd={() => {
+        setDragging(false)
+        setDragOver(false)
       }}
       {...props}
     >

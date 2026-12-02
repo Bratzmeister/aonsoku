@@ -7,6 +7,7 @@ import { immer } from 'zustand/middleware/immer'
 import { shallow } from 'zustand/shallow'
 import { createWithEqualityFn } from 'zustand/traditional'
 import { scrobble } from '@/service/scrobble'
+import { getSimilarSongs } from '@/service/songs'
 import { subsonic } from '@/service/subsonic'
 import {
   IPlayerContext,
@@ -19,7 +20,6 @@ import { areSongListsEqual } from '@/utils/compareSongLists'
 import { isDesktop } from '@/utils/desktop'
 import { discordRpc } from '@/utils/discordRpc'
 import { addNextSongList, shuffleSongList } from '@/utils/songListFunctions'
-import { getSimilarSongs } from '@/service/songs'
 import { idbStorage } from './idb'
 
 const miniStores = {
@@ -795,6 +795,76 @@ export const usePlayerStore = createWithEqualityFn<IPlayerContext>()(
                 state.songlist.originalSongIndex = updatedOriginalIndex
               })
             },
+            moveSongInQueue: (fromIndex, toIndex) => {
+              const {
+                currentList,
+                currentSong,
+                currentSongIndex,
+                originalList,
+                originalSongIndex,
+                shuffledList,
+              } = get().songlist
+
+              if (
+                fromIndex === toIndex ||
+                fromIndex < 0 ||
+                toIndex < 0 ||
+                fromIndex >= currentList.length ||
+                toIndex >= currentList.length
+              ) {
+                return
+              }
+
+              const currentId =
+                currentSong?.id ?? currentList[currentSongIndex]?.id
+              const movedSong = currentList[fromIndex]
+              if (!movedSong) return
+
+              const reorder = (list: typeof currentList) => {
+                const next = [...list]
+                const [moved] = next.splice(fromIndex, 1)
+                if (!moved) return list
+                next.splice(toIndex, 0, moved)
+                return next
+              }
+
+              const newCurrentList = reorder(currentList)
+              const newCurrentIndex = currentId
+                ? newCurrentList.findIndex((song) => song.id === currentId)
+                : currentSongIndex
+
+              const isShuffleActive = get().playerState.isShuffleActive
+              let newOriginalList = originalList
+              let newOriginalIndex = originalSongIndex
+              let newShuffledList = shuffledList
+
+              if (isShuffleActive) {
+                newShuffledList = newCurrentList
+              } else {
+                const movedOriginalIndex = originalList.findIndex(
+                  (song) => song.id === movedSong.id,
+                )
+                if (movedOriginalIndex !== -1) {
+                  newOriginalList = [...originalList]
+                  const [moved] = newOriginalList.splice(movedOriginalIndex, 1)
+                  if (moved) newOriginalList.splice(toIndex, 0, moved)
+                }
+                if (currentId) {
+                  const index = newOriginalList.findIndex(
+                    (song) => song.id === currentId,
+                  )
+                  if (index !== -1) newOriginalIndex = index
+                }
+              }
+
+              set((state) => {
+                state.songlist.currentList = newCurrentList
+                state.songlist.currentSongIndex = Math.max(0, newCurrentIndex)
+                state.songlist.originalList = newOriginalList
+                state.songlist.originalSongIndex = newOriginalIndex
+                state.songlist.shuffledList = newShuffledList
+              })
+            },
             setMainDrawerState: (status) => {
               set((state) => {
                 state.playerState.mainDrawerState = status
@@ -903,9 +973,9 @@ export const usePlayerStore = createWithEqualityFn<IPlayerContext>()(
               const known = new Set(currentList.map((song) => song.id))
 
               try {
-                const similar = (await getSimilarSongs(currentSong.id, 20)).filter(
-                  (song) => !known.has(song.id),
-                )
+                const similar = (
+                  await getSimilarSongs(currentSong.id, 20)
+                ).filter((song) => !known.has(song.id))
 
                 if (similar.length > 0) {
                   setNextOnQueue(similar)

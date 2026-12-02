@@ -20,7 +20,7 @@ export function QueueSongList() {
   const { t } = useTranslation()
   const currentList = usePlayerCurrentList()
   const currentSongIndex = usePlayerCurrentSongIndex()
-  const { clearPlayerState, setSongList } = usePlayerActions()
+  const { clearPlayerState, setSongList, moveSongInQueue } = usePlayerActions()
   const { source } = usePlayerContext()
 
   const columns = useMemo(() => queueColumns(), [])
@@ -98,6 +98,7 @@ export function QueueSongList() {
           allowRowSelection={false}
           showContextMenu={false}
           pageType="queue"
+          onReorder={moveSongInQueue}
         />
       </div>
     </div>

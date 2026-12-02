@@ -4,6 +4,14 @@ All notable changes to the bratzify Aonsoku fork. Versions follow the upstream
 `0.15.x` line; the fork's own builds are published as versioned releases on
 `https://gitgud.bratzmeister.wtf/bratzmeister/aonsoku/releases`.
 
+## 0.15.6 — 2026-12-02
+
+### Added
+
+- Drag-and-drop reordering in the play queue, both in the queue drawer and in the Big Player's
+  Queue tab. The currently playing track keeps its identity/index across the reorder; shuffle
+  state is preserved.
+
 ## 0.15.5 — 2026-12-02
 
 ### Changed

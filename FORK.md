@@ -30,6 +30,13 @@ The Electron app registers the `aonsoku://` protocol (already used by the bratzi
 - web links to the server containing `#/library/albums/<id>` or `#/library/playlists/<id>` are opened
   in the app as well.
 
+### Queue drag-and-drop
+
+Songs in the play queue can be reordered by dragging: native HTML5 drag-and-drop on the queue
+drawer rows (`data-table-list-row`, enabled only for `pageType="queue"`) and on the Big Player
+Queue tab rows. The store's `moveSongInQueue` action updates the current/shuffled/original lists
+and keeps the playing song's index in sync.
+
 ### Visualizer styles
 
 The Big Player backdrop is the visualizer; a toolbar button (`visualizer-style-button`) cycles

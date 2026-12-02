@@ -1,6 +1,13 @@
 import { Cell, flexRender, Row } from '@tanstack/react-table'
 import clsx from 'clsx'
-import { MouseEvent, memo, TouchEvent, useMemo } from 'react'
+import {
+  DragEvent,
+  MouseEvent,
+  memo,
+  TouchEvent,
+  useMemo,
+  useState,
+} from 'react'
 import { ContextMenuProvider } from '@/app/components/table/context-menu'
 import { usePlayerCurrentSong } from '@/store/player.store'
 import { ColumnDefType } from '@/types/react-table/columnDef'
@@ -17,6 +24,7 @@ interface TableRowProps<TData> {
   getContextMenuOptions: (row: Row<TData>) => JSX.Element | undefined
   dataType?: 'song' | 'artist' | 'playlist' | 'radio'
   pageType?: 'general' | 'queue'
+  onReorder?: (fromIndex: number, toIndex: number) => void
 }
 
 let isTap = false
@@ -31,8 +39,11 @@ export function TableListRow<TData>({
   getContextMenuOptions,
   dataType = 'song',
   pageType = 'general',
+  onReorder,
 }: TableRowProps<TData>) {
   const currentSong = usePlayerCurrentSong()
+  const [dragging, setDragging] = useState(false)
+  const [dragOver, setDragOver] = useState(false)
 
   function handleTouchStart() {
     isTap = true
@@ -63,6 +74,36 @@ export function TableListRow<TData>({
   }, [currentSong.id, dataType, row.original])
 
   const isQueue = pageType === 'queue'
+  const canDrag = isQueue && !!onReorder
+
+  function handleDragStart(event: DragEvent<HTMLDivElement>) {
+    if (!canDrag) return
+    if ((event.target as HTMLElement).closest('button')) {
+      event.preventDefault()
+      return
+    }
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/plain', String(row.index))
+    setDragging(true)
+  }
+
+  function handleDragOver(event: DragEvent<HTMLDivElement>) {
+    if (!canDrag) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = 'move'
+    setDragOver(true)
+  }
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    if (!canDrag || !onReorder) return
+    event.preventDefault()
+    setDragOver(false)
+    setDragging(false)
+    const from = Number(event.dataTransfer.getData('text/plain'))
+    if (!Number.isNaN(from) && from !== row.index) {
+      onReorder(from, row.index)
+    }
+  }
 
   return (
     <MemoContextMenuProvider options={getContextMenuOptions(row)}>
@@ -78,10 +119,22 @@ export function TableListRow<TData>({
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchCancel}
         onContextMenu={(e) => handleClicks(e, row)}
+        draggable={canDrag}
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={handleDrop}
+        onDragEnd={() => {
+          setDragging(false)
+          setDragOver(false)
+        }}
         className={clsx(
           'group/tablerow w-[calc(100%-10px)] flex flex-row transition-colors',
           'data-[state=selected]:bg-foreground/30 hover:bg-foreground/20',
           isQueue && 'rounded-md',
+          canDrag && 'cursor-grab active:cursor-grabbing',
+          dragging && 'opacity-40',
+          dragOver && 'ring-2 ring-primary/70 ring-inset',
           isRowSongActive && 'row-active bg-foreground/20',
         )}
         style={{

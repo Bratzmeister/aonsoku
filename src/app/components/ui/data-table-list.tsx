@@ -64,6 +64,7 @@ interface DataTableProps<TData, TValue> {
   hasNextPage?: boolean
   scrollToIndex?: boolean
   currentSongIndex?: number
+  onReorder?: (fromIndex: number, toIndex: number) => void
 }
 
 export function DataTableList<TData, TValue>({
@@ -81,6 +82,7 @@ export function DataTableList<TData, TValue>({
   hasNextPage,
   scrollToIndex = false,
   currentSongIndex,
+  onReorder,
 }: DataTableProps<TData, TValue>) {
   const newColumns = columns.filter((column) => {
     return columnFilter?.includes(column.id as ColumnFilter)
@@ -370,6 +372,7 @@ export function DataTableList<TData, TValue>({
                     getContextMenuOptions={getContextMenuOptions}
                     dataType={dataType}
                     pageType={pageType}
+                    onReorder={onReorder}
                   />
                 )
               })

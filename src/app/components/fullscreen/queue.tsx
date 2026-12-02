@@ -9,7 +9,7 @@ import {
 import { QueueItem } from './queue-item'
 
 export function FullscreenSongQueue() {
-  const { setSongList } = usePlayerActions()
+  const { setSongList, moveSongInQueue } = usePlayerActions()
   const { currentList, currentSongIndex, currentSong } = usePlayerSonglist()
   const isPlaying = usePlayerIsPlaying()
 
@@ -65,6 +65,7 @@ export function FullscreenSongQueue() {
               index={virtualRow.index}
               song={entry}
               isPlaying={currentSong.id === entry.id && isPlaying}
+              onReorder={moveSongInQueue}
               onClick={() => {
                 if (currentSong.id !== entry.id) {
                   setSongList(currentList, virtualRow.index)
